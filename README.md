@@ -1,7 +1,8 @@
 # Yapfast, with Prisma's look
 
 [Yapfast](https://github.com/yapfast/yapfast) is a light Discord client written in Rust. This repository dresses it
-for the Prisma desktop: its own icon (window, menu, tray), a second column of servers, a theme of dark glass with iridescent light, and Spanish.
+for the Prisma desktop: its own icon (window, menu, tray), a second column of servers, a theme of dark glass with
+iridescent light and its own sounds, and Spanish.
 
 It is not a copy of its code. Everything here goes through what Yapfast already lets a person change, so the
 program stays the official one, signed by its authors, and gets each new version the day it comes out.
@@ -28,7 +29,16 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 ## From inside Yapfast
 
 The theme and the plugin are at the root, so `https://github.com/xXKuroiKenshiXx/yapfast-prisma` can be pasted as it
-is in the themes' and in the plugins' "GitHub repository" field. The icon and Spanish come only with the installers.
+is in the themes' and in the plugins' "GitHub repository" field, and pasted again to update them. The icon and Spanish come only with the installers.
+
+## The theme
+
+Its sounds are of glass and water, 24 of them, made for it. Those of messages and calls play at once; those of buttons,
+menus and switches have a switch of their own in Settings → Themes, which the installers turn on.
+
+It moves only when something happens: bubbles as a message leaves, light over what the pointer is on, foil across an
+open profile. At rest it takes no processor. Discord's first column can be dragged into order as always: the theme
+leaves the shape of its tiles alone, because Yapfast stops the dragging in themes that change it.
 
 ## Columnas
 
@@ -37,7 +47,10 @@ beside Discord's list that is always there. What goes in it is said with Discord
 folder stand in the second column, in the same order, and the rest stay in the first. Since folders belong to the
 account, every computer shows the same. Right-click a folder → *Pasar a la otra columna* sends it to the other one.
 
-Yapfast lets plugins draw one extra column, so there are two side by side and no more. Turn Better Folders off if it
+Its first tile, as Discord's logo in the first one, opens the plugins' settings.
+
+What Yapfast does not let a plugin do yet: more than one extra column, dragging between columns, and taking out of the
+first column a folder that is in the second (hidden there, it goes from both). Turn Better Folders off if it
 is on: only one plugin's column shows at a time.
 
 `node test.mjs` tries it without Yapfast.
@@ -53,7 +66,7 @@ terms: an account can be sanctioned for them.
 | --- | --- |
 | `icon/` | `icon.svg` and `tray.svg`, and what is drawn from them |
 | `plugin.js`, `yapfast-plugin.json` | Columnas |
-| `theme.json`, `art/`, `preview.png` | The theme. `yapfast theme check .` checks it; `yapfast --preview --theme-dev .` shows it with sample chats, again each time it is saved |
+| `theme.json`, `art/`, `sounds/`, `preview.png` | The theme. `yapfast theme check .` checks it; `yapfast --preview --theme-dev .` shows it with sample chats, again each time it is saved |
 | `settings.json` | What is set in Yapfast |
 
 The window is see-through on Linux only; Yapfast does not do it on Windows yet.

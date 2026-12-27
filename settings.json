@@ -6,5 +6,12 @@
   "tray_uses_application_icon": false,
   "tray_icon": "custom",
   "check_for_updates": true,
-  "update_nightlies": true
+  "update_nightlies": true,
+  "theme_sounds": {
+    "installed:prisma.glass": {
+      "on": true,
+      "interface": true,
+      "volume": 40
+    }
+  }
 }

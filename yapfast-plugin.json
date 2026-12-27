@@ -2,7 +2,7 @@
   "api": 2,
   "id": "io.github.xxkuroikenshixx.columnas",
   "name": "Columnas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Una segunda columna fija de servidores, ordenada con tus carpetas de Discord.",
   "authors": ["xXKuroiKenshiXx"],
   "license": "GPL-3.0-or-later",

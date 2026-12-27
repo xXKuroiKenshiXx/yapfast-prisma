@@ -18,10 +18,12 @@ function take(entries) {
 }
 
 function draw() {
-  const items = [];
+  // A tile and a line on top, so its servers start where the first column's do.
+  const items = [{ kind: "item", id: "top", label: "2", tooltip: "Segunda columna: ajustes" }, { kind: "divider" }];
+  const top = items.length;
   for (const id of folders) {
     if (left.includes(bare(id))) continue;
-    if (options.lines && items.length) items.push({ kind: "divider" });
+    if (options.lines && items.length > top) items.push({ kind: "divider" });
     items.push({ kind: "folder", id });
   }
   yapfast.post("ui.set_column", { items, folder_faces: options.faces });
@@ -44,6 +46,7 @@ yapfast.register({
     yapfast.post("ui.clear_column");
   },
   input(input) {
+    if (input.kind === "column_click" && input.id === "top") yapfast.post("ui.open_page", { page: "settings/plugins" });
     if (input.kind !== "menu" || input.action !== "move") return;
     const id = bare(input.target);
     left = left.includes(id) ? left.filter((one) => one !== id) : [...left, id];

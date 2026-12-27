@@ -115,7 +115,10 @@ def dress(keep=False):
     file = data / "layout.json"
     layout = json.loads(file.read_text()) if file.exists() else {}
     if not keep:
-        layout.update(json.loads((here / "settings.json").read_text()))
+        wanted = json.loads((here / "settings.json").read_text())
+        # The sounds chosen for other themes stay.
+        wanted["theme_sounds"] = {**layout.get("theme_sounds", {}), **wanted["theme_sounds"]}
+        layout.update(wanted)
         write(file, json.dumps(layout, indent=2, ensure_ascii=False))
 
     # Wayland takes a window's icon from the entry named like the app.

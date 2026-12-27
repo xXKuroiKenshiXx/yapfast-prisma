@@ -22,6 +22,8 @@ if (Test-Path $file) {
     $layout = [IO.File]::ReadAllText($file) | ConvertFrom-Json
 }
 $wanted = [IO.File]::ReadAllText("$PSScriptRoot\settings.json") | ConvertFrom-Json
+# The sounds chosen for other themes stay.
+if ($layout.theme_sounds) { foreach ($p in $layout.theme_sounds.PSObject.Properties) { if (-not $wanted.theme_sounds.($p.Name)) { $wanted.theme_sounds | Add-Member -NotePropertyName $p.Name -NotePropertyValue $p.Value } } }
 foreach ($p in $wanted.PSObject.Properties) { $layout | Add-Member -NotePropertyName $p.Name -NotePropertyValue $p.Value -Force }
 [IO.File]::WriteAllText($file, ($layout | ConvertTo-Json -Depth 100))
 

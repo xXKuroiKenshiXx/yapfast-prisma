@@ -2,7 +2,7 @@
   "theme_api": 1,
   "id": "prisma.glass",
   "name": "Prisma",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Dark liquid glass with iridescent light: the look of the Prisma desktop.",
   "authors": [
     "Kuro"
@@ -91,11 +91,13 @@
     "density": "default"
   },
   "motion": {
-    "quick": 90,
-    "popup": 110,
-    "curve": "ease-out",
-    "open": "zoom",
-    "close": "reverse"
+    "quick": 120,
+    "popup": 220,
+    "curve": "spring",
+    "open": "pop",
+    "close": "reverse",
+    "hover": "glow",
+    "press": "scale"
   },
   "art": {
     "surfaces": {
@@ -103,6 +105,115 @@
         "image": "art/window.webp",
         "fit": "cover",
         "opacity": 1
+      },
+      "sidebar": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.28
+        }
+      ],
+      "chat": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.22
+        }
+      ],
+      "members": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.28
+        }
+      ],
+      "rail": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.3
+        }
+      ],
+      "composer": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.7
+        }
+      ],
+      "account": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.55
+        }
+      ],
+      "menu": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.6
+        }
+      ],
+      "dialog": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.6
+        }
+      ],
+      "card": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.6
+        }
+      ],
+      "picker": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.5
+        }
+      ],
+      "popout": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.5
+        }
+      ],
+      "toast": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.7
+        }
+      ],
+      "settings": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.3
+        }
+      ],
+      "embed": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.35
+        }
+      ],
+      "tooltip": [
+        {
+          "image": "art/film.webp",
+          "fit": "stretch",
+          "opacity": 0.5
+        }
+      ],
+      "row-selected": {
+        "image": "art/row.webp",
+        "fit": "stretch"
       }
     },
     "glass": {
@@ -124,17 +235,109 @@
         "colour": "#ffffff26",
         "width": 1
       }
-    }
-  },
-  "layout": {
-    "rail_tiles": {
-      "shape": "square",
-      "width": 46,
-      "height": 46,
-      "radius": 15,
-      "gap": 8,
-      "hover": "none",
-      "pill": true
+    },
+    "overlays": [
+      {
+        "kind": "flare",
+        "size": 620,
+        "at": [
+          0.9,
+          0.02
+        ],
+        "colour": "#7cf2ff",
+        "opacity": 0.1,
+        "period": 0
+      },
+      {
+        "kind": "flare",
+        "size": 700,
+        "at": [
+          0.06,
+          1.0
+        ],
+        "colour": "#ff7ad9",
+        "opacity": 0.1,
+        "period": 0
+      }
+    ],
+    "text": {
+      "headings": {
+        "glow": {
+          "colour": "#8a7dff66",
+          "size": 3
+        }
+      },
+      "names": {
+        "glow": {
+          "colour": "#7cf2ff33",
+          "size": 2
+        }
+      }
+    },
+    "foil": {
+      "surfaces": [
+        "card",
+        "tile"
+      ],
+      "colours": [
+        "#ff7ad9",
+        "#7cf2ff",
+        "#8a7dff"
+      ],
+      "opacity": 0.3,
+      "period": 7000
+    },
+    "particles": [
+      {
+        "preset": "bubbles",
+        "on": "message.sent",
+        "sprite": "art/bubble.webp",
+        "count": 7,
+        "size": 22,
+        "life": 900
+      },
+      {
+        "preset": "sparkles",
+        "on": "reaction.added",
+        "sprite": "art/glint.webp",
+        "count": 9,
+        "size": 20,
+        "life": 750
+      },
+      {
+        "preset": "bubbles",
+        "on": "theme.applied",
+        "sprite": "art/bubble.webp",
+        "count": 22,
+        "size": 40,
+        "life": 2400
+      }
+    ],
+    "events": {
+      "click": {
+        "effect": "ripple",
+        "colour": "#7cf2ff88",
+        "duration": 480
+      },
+      "hover": {
+        "effect": "gloss",
+        "colour": "#e9dcff88",
+        "duration": 620
+      },
+      "select": {
+        "effect": "highlighter",
+        "colour": "#8a7dff99",
+        "duration": 260
+      },
+      "reaction": {
+        "effect": "stamp",
+        "colour": "#ff7ad9",
+        "duration": 300
+      }
+    },
+    "transition": {
+      "kind": "fade",
+      "duration": 180
     }
   },
   "window": {
@@ -190,5 +393,33 @@
         "account": "#1a1a28"
       }
     }
+  },
+  "sounds": {
+    "message": "sounds/message.opus",
+    "mention": "sounds/mention.opus",
+    "join": "sounds/join.opus",
+    "leave": "sounds/leave.opus",
+    "disconnect": "sounds/disconnect.opus",
+    "mute": "sounds/mute.opus",
+    "unmute": "sounds/unmute.opus",
+    "deafen": "sounds/deafen.opus",
+    "undeafen": "sounds/undeafen.opus",
+    "stream-start": "sounds/stream-start.opus",
+    "stream-stop": "sounds/stream-stop.opus",
+    "ring": "sounds/ring.opus",
+    "send": "sounds/send.opus",
+    "press": "sounds/press.opus",
+    "menu-open": "sounds/menu-open.opus",
+    "menu-close": "sounds/menu-close.opus",
+    "popup-open": "sounds/popup-open.opus",
+    "popup-close": "sounds/popup-close.opus",
+    "toggle-on": "sounds/toggle-on.opus",
+    "toggle-off": "sounds/toggle-off.opus",
+    "reaction-add": [
+      "sounds/reaction-1.opus",
+      "sounds/reaction-2.opus",
+      "sounds/reaction-3.opus"
+    ],
+    "theme-applied": "sounds/applied.opus"
   }
 }
