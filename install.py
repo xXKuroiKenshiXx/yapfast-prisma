@@ -101,7 +101,9 @@ def plug():
         shutil.rmtree(root / "store" / old["store"], ignore_errors=True)
 
 
-def dress():
+def dress(keep=False):
+    """keep: what the person chose since the first time stays."""
+    keep = keep and (data / "application-icon.png").exists()
     data.mkdir(parents=True, exist_ok=True)
     for name in ("application-icon.png", "tray-icon.png"):
         shutil.copy(here / "icon" / name, data / name)
@@ -109,11 +111,12 @@ def dress():
     # Installed before from another copy of this folder: Yapfast keeps that one.
     if done.returncode and "already uses" not in done.stdout + done.stderr:
         sys.exit("The theme was not installed:\n" + done.stdout + done.stderr)
+    plug()
     file = data / "layout.json"
     layout = json.loads(file.read_text()) if file.exists() else {}
-    plug()
-    layout.update(json.loads((here / "settings.json").read_text()))
-    write(file, json.dumps(layout, indent=2, ensure_ascii=False))
+    if not keep:
+        layout.update(json.loads((here / "settings.json").read_text()))
+        write(file, json.dumps(layout, indent=2, ensure_ascii=False))
 
     # Wayland takes a window's icon from the entry named like the app.
     icon = share / "icons/hicolor/scalable/apps" / f"{APP_ID}.svg"
@@ -147,5 +150,5 @@ if __name__ == "__main__":
     if running():
         sys.exit("Close Yapfast first (also from its tray icon): it would write its own settings over these")
     download()
-    dress()
+    dress(keep="--keep" in sys.argv)
     print("Yapfast is ready, with Prisma's look")
