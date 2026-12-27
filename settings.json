@@ -1,0 +1,10 @@
+{
+  "theme": "installed:prisma.glass",
+  "interface_language": "es",
+  "application_icon_follows_theme": false,
+  "application_icon": "custom",
+  "tray_uses_application_icon": false,
+  "tray_icon": "custom",
+  "check_for_updates": true,
+  "update_nightlies": true
+}

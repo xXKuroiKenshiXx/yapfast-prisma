@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="film" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cf2ff"/><stop offset=".34" stop-color="#8a7dff"/><stop offset=".7" stop-color="#ff7ad9"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+    <radialGradient id="deep" cx=".75" cy=".85" r=".85"><stop offset="0" stop-color="#1b1440" stop-opacity="0"/><stop offset="1" stop-color="#1b1440" stop-opacity=".42"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#efe9ff"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="62" fill="url(#film)"/>
+  <rect x="8" y="8" width="240" height="240" rx="62" fill="url(#deep)"/>
+  <rect x="11" y="11" width="234" height="234" rx="59" fill="none" stroke="url(#rim)" stroke-width="6"/>
+  <!-- A bubble that talks: its tail is a facet of Prisma's mark and the light behind shows through its eyes. -->
+  <path transform="translate(128 128) scale(1.13) translate(-128 -135)" fill="url(#face)" fill-rule="evenodd" d="M98 64H158C186 64 206 84 206 112V130C206 158 186 178 158 178H122L80 212V175C62 169 50 152 50 130V112C50 84 70 64 98 64ZM95 101C102 100 107 107 108 119S105 138 98 138.500 86 132 85 120 88 102 95 101ZM161 101C154 100 149 107 148 119S151 138 158 138.500 170 132 171 120 168 102 161 101Z"/>
+</svg>

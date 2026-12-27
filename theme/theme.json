@@ -1,0 +1,194 @@
+{
+  "theme_api": 1,
+  "id": "prisma.glass",
+  "name": "Prisma",
+  "version": "1.0.0",
+  "description": "Dark liquid glass with iridescent light: the look of the Prisma desktop.",
+  "authors": [
+    "Kuro"
+  ],
+  "license": "GPL-3.0-only",
+  "source": "",
+  "preview": [
+    "preview.png"
+  ],
+  "shape": {
+    "button": {
+      "radius": 12
+    },
+    "field": {
+      "radius": 14
+    },
+    "composer": {
+      "radius": 20,
+      "border": 1,
+      "border_colour": "#ffffff24"
+    },
+    "card": {
+      "radius": 20,
+      "border": 1,
+      "border_colour": "#ffffff24",
+      "shadow": {
+        "blur": 28,
+        "y": 10,
+        "colour": "#00000080"
+      }
+    },
+    "menu": {
+      "radius": 16,
+      "border": 1,
+      "border_colour": "#ffffff2b"
+    },
+    "dialog": {
+      "radius": 22,
+      "border": 1,
+      "border_colour": "#ffffff2b"
+    },
+    "popout": {
+      "radius": 18,
+      "border": 1,
+      "border_colour": "#ffffff2b"
+    },
+    "picker": {
+      "radius": 20,
+      "border": 1,
+      "border_colour": "#ffffff2b"
+    },
+    "toast": {
+      "radius": 18
+    },
+    "chip": {
+      "radius": 999
+    },
+    "toggle": {
+      "radius": 999
+    },
+    "avatar": {
+      "radius": 50
+    },
+    "actions": {
+      "radius": 12
+    },
+    "row": {
+      "radius": 10
+    },
+    "header": {
+      "border": 0
+    },
+    "call": {
+      "radius": 18
+    },
+    "stream": {
+      "radius": 14
+    },
+    "radii": {
+      "small": 6,
+      "medium": 10,
+      "large": 16
+    }
+  },
+  "spacing": {
+    "density": "default"
+  },
+  "motion": {
+    "quick": 90,
+    "popup": 110,
+    "curve": "ease-out",
+    "open": "zoom",
+    "close": "reverse"
+  },
+  "art": {
+    "surfaces": {
+      "window": {
+        "image": "art/window.webp",
+        "fit": "cover",
+        "opacity": 1
+      }
+    },
+    "glass": {
+      "surfaces": [
+        "rail",
+        "sidebar",
+        "chat",
+        "members",
+        "menu",
+        "dialog",
+        "picker",
+        "popout"
+      ],
+      "blur": 24,
+      "opacity": 0.8,
+      "highlight": "#ffffff1f",
+      "gap": 8,
+      "rim": {
+        "colour": "#ffffff26",
+        "width": 1
+      }
+    }
+  },
+  "layout": {
+    "rail_tiles": {
+      "shape": "square",
+      "width": 46,
+      "height": 46,
+      "radius": 15,
+      "gap": 8,
+      "hover": "none",
+      "pill": true
+    }
+  },
+  "window": {
+    "see_through": 18,
+    "look": "blurred"
+  },
+  "variants": {
+    "dark": {
+      "base": "yap",
+      "colours": {
+        "rail": "#0f0f18",
+        "sidebar": "#14141f",
+        "panel": "#11111b",
+        "chat": "#161622",
+        "stage": "#161622",
+        "raised": "#20202f",
+        "field": "#252536",
+        "sunken": "#0c0c14",
+        "hover": "#222233",
+        "active": "#2e2c47",
+        "row-hover": "#1b1b29",
+        "line": "#2c2c3e",
+        "edge": "#0b0b12",
+        "outline": "#2f2f43",
+        "outline-chat": "#2f2f43",
+        "outline-field": "#35354b",
+        "text": "#f4f4fa",
+        "secondary": "#c3c2d4",
+        "muted": "#9a99b0",
+        "faint": "#6d6b88",
+        "accent": "#8a7dff",
+        "accent-hover": "#a59bff",
+        "accent-text": "#b1a9ff",
+        "on-accent": "#0d0a22",
+        "accent-soft": "#8a7dff2e",
+        "live": "#5fe6a5",
+        "loud": "#ffd27a",
+        "link": "#7cf2ff",
+        "button-default": "#2b2b3d",
+        "button-default-hover": "#38374f",
+        "tooltip": "#0c0c14",
+        "reply-spine": "#524f6e",
+        "avatar": "#5b5877",
+        "focus-ring": "#7cf2ff",
+        "selection": "#8a7dff59",
+        "pill": "#ff7ad9",
+        "row-selected": "#2e2c47",
+        "row-selected-text": "#ffffff",
+        "mention-chip": "#ff9de3",
+        "mentioned": "#ff7ad91c",
+        "composer": "#1f1f2f",
+        "members": "#14141f",
+        "account": "#1a1a28"
+      }
+    }
+  }
+}
