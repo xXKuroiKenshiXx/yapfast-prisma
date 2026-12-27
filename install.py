@@ -82,8 +82,8 @@ def write(path, text):
 
 
 def plug():
-    """Installs plugin/ the way Yapfast files one itself (crates/yapfast-plugins/src/store.rs)."""
-    files = {"plugin.js": (here / "plugin/plugin.js").read_bytes(), "manifest.json": (here / "plugin/yapfast-plugin.json").read_bytes()}
+    """Installs the plugin the way Yapfast files one itself (crates/yapfast-plugins/src/store.rs)."""
+    files = {"plugin.js": (here / "plugin.js").read_bytes(), "manifest.json": (here / "yapfast-plugin.json").read_bytes()}
     script, manifest = (hashlib.sha256(files[name]).hexdigest() for name in ("plugin.js", "manifest.json"))
     address = hashlib.sha256(f"{script}:{manifest}".encode()).hexdigest()
     root = data / "plugins"
@@ -93,7 +93,7 @@ def plug():
     folder.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
         (folder / name).write_bytes(content)
-    lock["plugins"][PLUGIN] = {"source": "https://github.com/xXKuroiKenshiXx/yapfast-prisma", "path": "plugin", "ref": "main",
+    lock["plugins"][PLUGIN] = {"source": "https://github.com/xXKuroiKenshiXx/yapfast-prisma", "path": "", "ref": "main",
                                "rev": script[:40], "origin": "url", "store": address, "script_sha256": script,
                                "manifest_sha256": manifest, "enabled": old.get("enabled", True)}
     write(root / "lock.json", json.dumps(lock, indent=2))
@@ -107,7 +107,7 @@ def dress(keep=False):
     data.mkdir(parents=True, exist_ok=True)
     for name in ("application-icon.png", "tray-icon.png"):
         shutil.copy(here / "icon" / name, data / name)
-    done = subprocess.run([str(image), "theme", "install", str(here / "theme"), "--data-dir", str(data)], capture_output=True, text=True)
+    done = subprocess.run([str(image), "theme", "install", str(here), "--data-dir", str(data)], capture_output=True, text=True)
     # Installed before from another copy of this folder: Yapfast keeps that one.
     if done.returncode and "already uses" not in done.stdout + done.stderr:
         sys.exit("The theme was not installed:\n" + done.stdout + done.stderr)

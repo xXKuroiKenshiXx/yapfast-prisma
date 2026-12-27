@@ -8,7 +8,7 @@ const yapfast = {
   call: (method, body) => method === "storage.get" ? { ok: store[body.key] ?? null } : method === "settings.get" ? { ok: null }
     : { pending: { tag: method === "servers.folders" ? "1" : "2" } },
 };
-const start = () => { new Function("yapfast", readFileSync(new URL("plugin/plugin.js", import.meta.url), "utf8"))(yapfast); plugin.activate(); };
+const start = () => { new Function("yapfast", readFileSync(new URL("plugin.js", import.meta.url), "utf8"))(yapfast); plugin.activate(); };
 const shown = () => posts.at(-1)[1].items.map((i) => i.id ?? "-").join(" ");
 const list = [{ servers: ["9"] }, { folder: { id: "a" }, servers: ["1"] }, { folder: { id: "b" }, servers: ["2"] }];
 const answer = (call, value) => plugin.event({ events: [], results: [{ call, answer: { ok: value } }] });

@@ -10,7 +10,7 @@ New-Item -ItemType Directory -Force $Data | Out-Null
 Copy-Item "$PSScriptRoot\icon\application-icon.png", "$PSScriptRoot\icon\tray-icon.png" $Data -Force
 Copy-Item "$PSScriptRoot\icon\icon.ico" "$Data\prisma.ico" -Force
 $ErrorActionPreference = "Continue"
-$said = (& $App theme install "$PSScriptRoot\theme" --data-dir $Data 2>&1 | Out-String)
+$said = (& $App theme install "$PSScriptRoot" --data-dir $Data 2>&1 | Out-String)
 $ErrorActionPreference = "Stop"
 # Installed before from another copy of this folder: Yapfast keeps that one.
 if ($LASTEXITCODE -and $said -notmatch "already uses") { throw "The theme was not installed: $said" }
@@ -28,8 +28,8 @@ foreach ($p in $wanted.PSObject.Properties) { $layout | Add-Member -NoteProperty
 # The plugin, the way Yapfast files one itself (crates/yapfast-plugins/src/store.rs).
 function Get-Sha([byte[]]$Bytes) { -join ([Security.Cryptography.SHA256]::Create().ComputeHash($Bytes) | ForEach-Object { $_.ToString("x2") }) }
 $id = "io.github.xxkuroikenshixx.columnas"
-$code = [IO.File]::ReadAllBytes("$PSScriptRoot\plugin\plugin.js")
-$manifest = [IO.File]::ReadAllBytes("$PSScriptRoot\plugin\yapfast-plugin.json")
+$code = [IO.File]::ReadAllBytes("$PSScriptRoot\plugin.js")
+$manifest = [IO.File]::ReadAllBytes("$PSScriptRoot\yapfast-plugin.json")
 $script = Get-Sha $code
 $address = Get-Sha ([Text.Encoding]::ASCII.GetBytes("${script}:$(Get-Sha $manifest)"))
 New-Item -ItemType Directory -Force "$Data\plugins\store\$address" | Out-Null
@@ -39,7 +39,7 @@ $lockFile = "$Data\plugins\lock.json"
 $lock = '{"version":1,"plugins":{}}' | ConvertFrom-Json
 if (Test-Path $lockFile) { $lock = [IO.File]::ReadAllText($lockFile) | ConvertFrom-Json }
 $old = $lock.plugins.$id
-$entry = [ordered]@{ source = "https://github.com/xXKuroiKenshiXx/yapfast-prisma"; path = "plugin"; ref = "main"; rev = $script.Substring(0, 40)
+$entry = [ordered]@{ source = "https://github.com/xXKuroiKenshiXx/yapfast-prisma"; path = ""; ref = "main"; rev = $script.Substring(0, 40)
     origin = "url"; store = $address; script_sha256 = $script; manifest_sha256 = (Get-Sha $manifest); enabled = $(if ($old) { $old.enabled } else { $true }) }
 $lock.plugins | Add-Member -NotePropertyName $id -NotePropertyValue $entry -Force
 [IO.File]::WriteAllText($lockFile, ($lock | ConvertTo-Json -Depth 100))
