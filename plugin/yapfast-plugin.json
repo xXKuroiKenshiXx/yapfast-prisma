@@ -1,0 +1,19 @@
+{
+  "api": 2,
+  "id": "io.github.xxkuroikenshixx.columnas",
+  "name": "Columnas",
+  "version": "1.0.0",
+  "description": "Una segunda columna fija de servidores, ordenada con tus carpetas de Discord.",
+  "authors": ["xXKuroiKenshiXx"],
+  "license": "GPL-3.0-or-later",
+  "script": "plugin.js",
+  "activation": { "on": ["startup", "menu", "event:folders_change"] },
+  "permissions": { "capabilities": ["servers.read", "storage", "ui.modify"] },
+  "menus": [
+    { "target": "folder", "label": "Pasar a la otra columna", "action": "move" }
+  ],
+  "settings": [
+    { "key": "lines", "type": "bool", "label": "Una línea entre carpetas", "default": true },
+    { "key": "faces", "type": "bool", "label": "Mostrar cada carpeta sobre sus servidores", "default": false }
+  ]
+}

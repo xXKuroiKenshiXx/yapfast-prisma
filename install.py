@@ -13,6 +13,7 @@ RELEASES = "https://api.github.com/repos/yapfast/yapfast/releases?per_page=10"
 KEYS = ["RWRjSg26a6eTf7rF6tw9H6deDXUQ/U/CucCp+z99NGNwqj4mQ8aBOcEF",
         "RWQdPktdUnchMn4AQWKHvKM9U1q8HLPO6MevrkGBHnAdO/IZJHqYWcHe",
         "RWSSOPUTY0ffWQ9/86IV5FWDM1jjFhtqfEehsektBD7fVh5BsBDZ7afD"]
+PLUGIN = "io.github.xxkuroikenshixx.columnas"
 APP_ID = "io.github.yapfast.Yapfast"
 here = Path(__file__).resolve().parent
 share = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
@@ -80,15 +81,37 @@ def write(path, text):
     path.write_text(text)
 
 
+def plug():
+    """Installs plugin/ the way Yapfast files one itself (crates/yapfast-plugins/src/store.rs)."""
+    files = {"plugin.js": (here / "plugin/plugin.js").read_bytes(), "manifest.json": (here / "plugin/yapfast-plugin.json").read_bytes()}
+    script, manifest = (hashlib.sha256(files[name]).hexdigest() for name in ("plugin.js", "manifest.json"))
+    address = hashlib.sha256(f"{script}:{manifest}".encode()).hexdigest()
+    root = data / "plugins"
+    lock = json.loads((root / "lock.json").read_text()) if (root / "lock.json").exists() else {"version": 1, "plugins": {}}
+    old = lock["plugins"].get(PLUGIN, {})
+    folder = root / "store" / address
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, content in files.items():
+        (folder / name).write_bytes(content)
+    lock["plugins"][PLUGIN] = {"source": "https://github.com/xXKuroiKenshiXx/yapfast-prisma", "path": "plugin", "ref": "main",
+                               "rev": script[:40], "origin": "url", "store": address, "script_sha256": script,
+                               "manifest_sha256": manifest, "enabled": old.get("enabled", True)}
+    write(root / "lock.json", json.dumps(lock, indent=2))
+    if old.get("store", address) != address:
+        shutil.rmtree(root / "store" / old["store"], ignore_errors=True)
+
+
 def dress():
     data.mkdir(parents=True, exist_ok=True)
     for name in ("application-icon.png", "tray-icon.png"):
         shutil.copy(here / "icon" / name, data / name)
     done = subprocess.run([str(image), "theme", "install", str(here / "theme"), "--data-dir", str(data)], capture_output=True, text=True)
-    if done.returncode:
+    # Installed before from another copy of this folder: Yapfast keeps that one.
+    if done.returncode and "already uses" not in done.stdout + done.stderr:
         sys.exit("The theme was not installed:\n" + done.stdout + done.stderr)
     file = data / "layout.json"
     layout = json.loads(file.read_text()) if file.exists() else {}
+    plug()
     layout.update(json.loads((here / "settings.json").read_text()))
     write(file, json.dumps(layout, indent=2, ensure_ascii=False))
 

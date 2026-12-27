@@ -1,7 +1,7 @@
 # Yapfast, with Prisma's look
 
 [Yapfast](https://github.com/yapfast/yapfast) is a light Discord client written in Rust. This repository dresses it
-for the Prisma desktop: its own icon (window, menu, tray), a theme of dark glass with iridescent light, and Spanish.
+for the Prisma desktop: its own icon (window, menu, tray), a second column of servers, a theme of dark glass with iridescent light, and Spanish.
 
 It is not a copy of its code. Everything here goes through what Yapfast already lets a person change, so the
 program stays the official one, signed by its authors, and gets each new version the day it comes out.
@@ -25,17 +25,29 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 
 `layout.json`, its settings, is kept beside itself as `layout.json.before-prisma`.
 
-## Plugins
+## Columnas
 
-Settings → Plugins → Marketplace. **Better Folders** and **Fake Nitro** are there; install them from the program, which
-shows what each may do. Third-party clients and plugins like these go against Discord's terms: an account can be
-sanctioned for them.
+`plugin/` is a plugin of its own, installed and turned on by both installers. It adds a second column of servers
+beside Discord's list that is always there. What goes in it is said with Discord's own folders: the servers of each
+folder stand in the second column, in the same order, and the rest stay in the first. Since folders belong to the
+account, every computer shows the same. Right-click a folder → *Pasar a la otra columna* sends it to the other one.
+
+Yapfast lets plugins draw one extra column, so there are two side by side and no more. Turn Better Folders off if it
+is on: only one plugin's column shows at a time.
+
+`node test.mjs` tries it without Yapfast.
+
+## Other plugins
+
+Settings → Plugins → Marketplace; Yapfast shows what each may do. Third-party clients and plugins go against Discord's
+terms: an account can be sanctioned for them.
 
 ## What is here
 
 | | |
 | --- | --- |
 | `icon/` | `icon.svg` and `tray.svg`, and what is drawn from them |
+| `plugin/` | Columnas |
 | `theme/` | The theme. `yapfast theme check theme` checks it; `yapfast --preview --theme-dev theme` shows it with sample chats, again each time it is saved |
 | `settings.json` | What is set in Yapfast |
 

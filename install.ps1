@@ -9,8 +9,11 @@ if (Get-Process yapfast -ErrorAction SilentlyContinue | Where-Object { $_.Path -
 New-Item -ItemType Directory -Force $Data | Out-Null
 Copy-Item "$PSScriptRoot\icon\application-icon.png", "$PSScriptRoot\icon\tray-icon.png" $Data -Force
 Copy-Item "$PSScriptRoot\icon\icon.ico" "$Data\prisma.ico" -Force
-& $App theme install "$PSScriptRoot\theme" --data-dir $Data | Out-Host
-if ($LASTEXITCODE) { throw "The theme was not installed" }
+$ErrorActionPreference = "Continue"
+$said = (& $App theme install "$PSScriptRoot\theme" --data-dir $Data 2>&1 | Out-String)
+$ErrorActionPreference = "Stop"
+# Installed before from another copy of this folder: Yapfast keeps that one.
+if ($LASTEXITCODE -and $said -notmatch "already uses") { throw "The theme was not installed: $said" }
 
 $file = "$Data\layout.json"
 $layout = New-Object PSObject
@@ -21,6 +24,26 @@ if (Test-Path $file) {
 $wanted = [IO.File]::ReadAllText("$PSScriptRoot\settings.json") | ConvertFrom-Json
 foreach ($p in $wanted.PSObject.Properties) { $layout | Add-Member -NotePropertyName $p.Name -NotePropertyValue $p.Value -Force }
 [IO.File]::WriteAllText($file, ($layout | ConvertTo-Json -Depth 100))
+
+# The plugin, the way Yapfast files one itself (crates/yapfast-plugins/src/store.rs).
+function Get-Sha([byte[]]$Bytes) { -join ([Security.Cryptography.SHA256]::Create().ComputeHash($Bytes) | ForEach-Object { $_.ToString("x2") }) }
+$id = "io.github.xxkuroikenshixx.columnas"
+$code = [IO.File]::ReadAllBytes("$PSScriptRoot\plugin\plugin.js")
+$manifest = [IO.File]::ReadAllBytes("$PSScriptRoot\plugin\yapfast-plugin.json")
+$script = Get-Sha $code
+$address = Get-Sha ([Text.Encoding]::ASCII.GetBytes("${script}:$(Get-Sha $manifest)"))
+New-Item -ItemType Directory -Force "$Data\plugins\store\$address" | Out-Null
+[IO.File]::WriteAllBytes("$Data\plugins\store\$address\plugin.js", $code)
+[IO.File]::WriteAllBytes("$Data\plugins\store\$address\manifest.json", $manifest)
+$lockFile = "$Data\plugins\lock.json"
+$lock = '{"version":1,"plugins":{}}' | ConvertFrom-Json
+if (Test-Path $lockFile) { $lock = [IO.File]::ReadAllText($lockFile) | ConvertFrom-Json }
+$old = $lock.plugins.$id
+$entry = [ordered]@{ source = "https://github.com/xXKuroiKenshiXx/yapfast-prisma"; path = "plugin"; ref = "main"; rev = $script.Substring(0, 40)
+    origin = "url"; store = $address; script_sha256 = $script; manifest_sha256 = (Get-Sha $manifest); enabled = $(if ($old) { $old.enabled } else { $true }) }
+$lock.plugins | Add-Member -NotePropertyName $id -NotePropertyValue $entry -Force
+[IO.File]::WriteAllText($lockFile, ($lock | ConvertTo-Json -Depth 100))
+if ($old -and $old.store -match '^[0-9a-f]{64}$' -and $old.store -ne $address) { Remove-Item -Recurse -Force "$Data\plugins\store\$($old.store)" -ErrorAction SilentlyContinue }
 
 # Yapfast's shortcuts take the icon too.
 if (-not $NoShortcuts) {
