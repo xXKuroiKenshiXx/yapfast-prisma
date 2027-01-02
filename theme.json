@@ -2,8 +2,8 @@
   "theme_api": 1,
   "id": "prisma.glass",
   "name": "Prisma",
-  "version": "1.1.0",
-  "description": "Dark liquid glass with iridescent light: the look of the Prisma desktop.",
+  "version": "2.0.0",
+  "description": "Clear dark glass with a thin iridescent edge: the look of the Prisma desktop.",
   "authors": [
     "Kuro"
   ],
@@ -14,48 +14,48 @@
   ],
   "shape": {
     "button": {
-      "radius": 12
+      "radius": 999
     },
     "field": {
-      "radius": 14
+      "radius": 999
     },
     "composer": {
-      "radius": 20,
+      "radius": 14,
       "border": 1,
-      "border_colour": "#ffffff24"
+      "border_colour": "#ffffff1f"
     },
     "card": {
-      "radius": 20,
+      "radius": 22,
       "border": 1,
-      "border_colour": "#ffffff24",
+      "border_colour": "#ffffff1f",
       "shadow": {
-        "blur": 28,
-        "y": 10,
-        "colour": "#00000080"
+        "blur": 24,
+        "y": 8,
+        "colour": "#00000066"
       }
     },
     "menu": {
-      "radius": 16,
-      "border": 1,
-      "border_colour": "#ffffff2b"
-    },
-    "dialog": {
-      "radius": 22,
-      "border": 1,
-      "border_colour": "#ffffff2b"
-    },
-    "popout": {
       "radius": 18,
       "border": 1,
-      "border_colour": "#ffffff2b"
+      "border_colour": "#ffffff1f"
+    },
+    "dialog": {
+      "radius": 24,
+      "border": 1,
+      "border_colour": "#ffffff1f"
+    },
+    "popout": {
+      "radius": 22,
+      "border": 1,
+      "border_colour": "#ffffff1f"
     },
     "picker": {
-      "radius": 20,
+      "radius": 22,
       "border": 1,
-      "border_colour": "#ffffff2b"
+      "border_colour": "#ffffff1f"
     },
     "toast": {
-      "radius": 18
+      "radius": 999
     },
     "chip": {
       "radius": 999
@@ -67,24 +67,24 @@
       "radius": 50
     },
     "actions": {
-      "radius": 12
+      "radius": 999
     },
     "row": {
-      "radius": 10
+      "radius": 12
     },
     "header": {
       "border": 0
     },
     "call": {
-      "radius": 18
+      "radius": 22
     },
     "stream": {
-      "radius": 14
+      "radius": 18
     },
     "radii": {
-      "small": 6,
-      "medium": 10,
-      "large": 16
+      "small": 8,
+      "medium": 12,
+      "large": 20
     }
   },
   "spacing": {
@@ -92,7 +92,7 @@
   },
   "motion": {
     "quick": 120,
-    "popup": 220,
+    "popup": 200,
     "curve": "spring",
     "open": "pop",
     "close": "reverse",
@@ -101,269 +101,51 @@
   },
   "art": {
     "surfaces": {
-      "window": {
-        "image": "art/window.webp",
-        "fit": "cover",
-        "opacity": 1
-      },
-      "sidebar": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.28
-        }
-      ],
-      "chat": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.22
-        }
-      ],
-      "members": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.28
-        }
-      ],
-      "rail": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.3
-        }
-      ],
-      "composer": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.7
-        }
-      ],
-      "account": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.55
-        }
-      ],
-      "menu": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.6
-        }
-      ],
-      "dialog": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.6
-        }
-      ],
-      "card": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.6
-        }
-      ],
-      "picker": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.5
-        }
-      ],
-      "popout": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.5
-        }
-      ],
-      "toast": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.7
-        }
-      ],
-      "settings": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.3
-        }
-      ],
-      "embed": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.35
-        }
-      ],
-      "tooltip": [
-        {
-          "image": "art/film.webp",
-          "fit": "stretch",
-          "opacity": 0.5
-        }
-      ],
       "row-selected": {
         "image": "art/row.webp",
         "fit": "stretch"
       }
     },
-    "glass": {
-      "surfaces": [
-        "rail",
-        "sidebar",
-        "chat",
-        "members",
-        "menu",
-        "dialog",
-        "picker",
-        "popout"
-      ],
-      "blur": 24,
-      "opacity": 0.8,
-      "highlight": "#ffffff1f",
-      "gap": 8,
-      "rim": {
-        "colour": "#ffffff26",
-        "width": 1
-      }
-    },
-    "overlays": [
-      {
-        "kind": "flare",
-        "size": 620,
-        "at": [
-          0.9,
-          0.02
-        ],
-        "colour": "#7cf2ff",
-        "opacity": 0.1,
-        "period": 0
-      },
-      {
-        "kind": "flare",
-        "size": 700,
-        "at": [
-          0.06,
-          1.0
-        ],
-        "colour": "#ff7ad9",
-        "opacity": 0.1,
-        "period": 0
-      }
-    ],
-    "text": {
-      "headings": {
-        "glow": {
-          "colour": "#8a7dff66",
-          "size": 3
-        }
-      },
-      "names": {
-        "glow": {
-          "colour": "#7cf2ff33",
-          "size": 2
-        }
-      }
-    },
-    "foil": {
-      "surfaces": [
-        "card",
-        "tile"
-      ],
-      "colours": [
-        "#ff7ad9",
-        "#7cf2ff",
-        "#8a7dff"
-      ],
-      "opacity": 0.3,
-      "period": 7000
-    },
-    "particles": [
-      {
-        "preset": "bubbles",
-        "on": "message.sent",
-        "sprite": "art/bubble.webp",
-        "count": 7,
-        "size": 22,
-        "life": 900
-      },
-      {
-        "preset": "sparkles",
-        "on": "reaction.added",
-        "sprite": "art/glint.webp",
-        "count": 9,
-        "size": 20,
-        "life": 750
-      },
-      {
-        "preset": "bubbles",
-        "on": "theme.applied",
-        "sprite": "art/bubble.webp",
-        "count": 22,
-        "size": 40,
-        "life": 2400
-      }
-    ],
     "events": {
-      "click": {
-        "effect": "ripple",
-        "colour": "#7cf2ff88",
-        "duration": 480
-      },
       "hover": {
         "effect": "gloss",
-        "colour": "#e9dcff88",
-        "duration": 620
-      },
-      "select": {
-        "effect": "highlighter",
-        "colour": "#8a7dff99",
-        "duration": 260
-      },
-      "reaction": {
-        "effect": "stamp",
-        "colour": "#ff7ad9",
-        "duration": 300
+        "colour": "#ffffff30",
+        "duration": 420
       }
     },
     "transition": {
       "kind": "fade",
-      "duration": 180
+      "duration": 160
     }
   },
   "window": {
-    "see_through": 18,
-    "look": "blurred"
+    "see_through": 34,
+    "look": "frosted",
+    "frost": 3,
+    "edges": true,
+    "grain": false,
+    "each_pane": true
   },
   "variants": {
     "dark": {
       "base": "yap",
       "colours": {
-        "rail": "#0f0f18",
-        "sidebar": "#14141f",
-        "panel": "#11111b",
-        "chat": "#161622",
-        "stage": "#161622",
-        "raised": "#20202f",
-        "field": "#252536",
-        "sunken": "#0c0c14",
-        "hover": "#222233",
-        "active": "#2e2c47",
-        "row-hover": "#1b1b29",
-        "line": "#2c2c3e",
-        "edge": "#0b0b12",
-        "outline": "#2f2f43",
-        "outline-chat": "#2f2f43",
-        "outline-field": "#35354b",
+        "rail": "#101018",
+        "sidebar": "#15151e",
+        "panel": "#14141d",
+        "chat": "#121219",
+        "stage": "#121219",
+        "raised": "#1e1e29",
+        "field": "#262631",
+        "sunken": "#0d0d13",
+        "hover": "#262631",
+        "active": "#302f45",
+        "row-hover": "#1f1f2a",
+        "line": "#2a2a36",
+        "edge": "#08080c",
+        "outline": "#33333f",
+        "outline-chat": "#2a2a36",
+        "outline-field": "#3a3a47",
         "text": "#f4f4fa",
         "secondary": "#c3c2d4",
         "muted": "#9a99b0",
@@ -383,14 +165,14 @@
         "avatar": "#5b5877",
         "focus-ring": "#7cf2ff",
         "selection": "#8a7dff59",
-        "pill": "#ff7ad9",
-        "row-selected": "#2e2c47",
+        "pill": "#7cf2ff",
+        "row-selected": "#33315a",
         "row-selected-text": "#ffffff",
         "mention-chip": "#ff9de3",
         "mentioned": "#ff7ad91c",
-        "composer": "#1f1f2f",
-        "members": "#14141f",
-        "account": "#1a1a28"
+        "composer": "#22222d",
+        "members": "#15151e",
+        "account": "#1a1a24"
       }
     }
   },

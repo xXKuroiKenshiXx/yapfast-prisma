@@ -114,6 +114,11 @@ def dress(keep=False):
     plug()
     file = data / "layout.json"
     layout = json.loads(file.read_text()) if file.exists() else {}
+    # The theme's glass needs the GPU renderer; a choice already made stays.
+    added = "gpu_rendering" not in layout
+    layout.setdefault("gpu_rendering", True)
+    if keep and added:
+        write(file, json.dumps(layout, indent=2, ensure_ascii=False))
     if not keep:
         wanted = json.loads((here / "settings.json").read_text())
         # The sounds chosen for other themes stay.

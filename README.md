@@ -1,8 +1,8 @@
 # Yapfast, with Prisma's look
 
 [Yapfast](https://github.com/yapfast/yapfast) is a light Discord client written in Rust. This repository dresses it
-for the Prisma desktop: its own icon (window, menu, tray), a second column of servers, a theme of dark glass with
-iridescent light and its own sounds, and Spanish.
+for the Prisma desktop: its own icon (window, menu, tray), a second column of servers, a theme of clear dark glass with
+iridescent accents and its own sounds, and Spanish.
 
 It is not a copy of its code. Everything here goes through what Yapfast already lets a person change, so the
 program stays the official one, signed by its authors, and gets each new version the day it comes out.
@@ -33,12 +33,15 @@ is in the themes' and in the plugins' "GitHub repository" field, and pasted agai
 
 ## The theme
 
+Clear dark glass over your own desktop, which KWin blurs: no picture of its own behind the window. The channel in
+use lights up in the desktop's cyan, violet and pink; everything else stays quiet. It needs the GPU renderer, which the
+installers turn on. Nothing sweeps or floats while nobody touches it.
+
 Its sounds are of glass and water, 24 of them, made for it. Those of messages and calls play at once; those of buttons,
 menus and switches have a switch of their own in Settings → Themes, which the installers turn on.
 
-It moves only when something happens: bubbles as a message leaves, light over what the pointer is on, foil across an
-open profile. At rest it takes no processor. Discord's first column can be dragged into order as always: the theme
-leaves the shape of its tiles alone, because Yapfast stops the dragging in themes that change it.
+Discord's first column can be dragged into order as always: the theme leaves the shape of its tiles alone, because
+Yapfast stops the dragging in themes that change it.
 
 ## Columnas
 
