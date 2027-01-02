@@ -2,8 +2,8 @@
   "theme_api": 1,
   "id": "prisma.glass",
   "name": "Prisma",
-  "version": "2.0.0",
-  "description": "Clear dark glass with a thin iridescent edge: the look of the Prisma desktop.",
+  "version": "2.1.0",
+  "description": "Frosted glass panes over the Prisma wallpaper, with iridescent accents: the look of the Prisma desktop.",
   "authors": [
     "Kuro"
   ],
@@ -104,6 +104,11 @@
       "row-selected": {
         "image": "art/row.webp",
         "fit": "stretch"
+      },
+      "window": {
+        "image": "art/window.webp",
+        "fit": "cover",
+        "dim": 0.18
       }
     },
     "events": {
@@ -116,15 +121,32 @@
     "transition": {
       "kind": "fade",
       "duration": 160
+    },
+    "glass": {
+      "surfaces": [
+        "rail",
+        "sidebar",
+        "chat",
+        "members",
+        "menu",
+        "dialog",
+        "picker",
+        "popout"
+      ],
+      "blur": 28,
+      "opacity": 0.7,
+      "highlight": "#ffffff24",
+      "gap": 8,
+      "radius": 18,
+      "rim": {
+        "colour": "#ffffff22",
+        "width": 1
+      }
     }
   },
   "window": {
-    "see_through": 34,
-    "look": "frosted",
-    "frost": 3,
-    "edges": true,
-    "grain": false,
-    "each_pane": true
+    "see_through": 0,
+    "look": "clear"
   },
   "variants": {
     "dark": {
